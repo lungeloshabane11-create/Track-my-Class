@@ -1,0 +1,1021 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track My Class - Student Registration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            padding-top: 60px;
+        }
+
+        /* Fixed Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #1a237e;
+            padding: 0 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+            .nav-links a {
+                color: #c5cae9;
+                text-decoration: none;
+                font-weight: 500;
+                transition: all 0.3s ease;
+                padding: 8px 15px;
+                border-radius: 4px;
+            }
+
+                .nav-links a:hover, .nav-links a.active {
+                    color: #fff;
+                    background-color: rgba(255,255,255,0.15);
+                }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a237e 0%, #3949ab 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                margin-bottom: 10px;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+                opacity: 0.9;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .form-header {
+            background: #283593;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .form-header h2 {
+                font-size: 1.3rem;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+        .student-id-display {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+            .student-id-display span {
+                opacity: 0.8;
+                font-weight: 400;
+            }
+
+        .form-body {
+            padding: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+            .form-section:last-of-type {
+                border-bottom: none;
+                margin-bottom: 0;
+            }
+
+        .section-title {
+            font-size: 1.1rem;
+            color: #1a237e;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+            .form-row.two-col {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+            .form-group.full-width {
+                grid-column: 1 / -1;
+            }
+
+            .form-group label {
+                display: block;
+                margin-bottom: 8px;
+                font-weight: 600;
+                color: #1a237e;
+                font-size: 0.95rem;
+            }
+
+                .form-group label .required {
+                    color: #d32f2f;
+                    margin-left: 2px;
+                }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                width: 100%;
+                padding: 12px 15px;
+                border: 2px solid #e0e0e0;
+                border-radius: 8px;
+                font-size: 1rem;
+                font-family: inherit;
+                transition: all 0.3s ease;
+                background-color: #fafafa;
+            }
+
+                .form-group input:focus,
+                .form-group select:focus,
+                .form-group textarea:focus {
+                    outline: none;
+                    border-color: #3949ab;
+                    background-color: #fff;
+                    box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.1);
+                }
+
+                .form-group input:read-only {
+                    background-color: #e8eaf6;
+                    border-color: #c5cae9;
+                    color: #1a237e;
+                    font-weight: 600;
+                    cursor: default;
+                }
+
+            .form-group textarea {
+                resize: vertical;
+                min-height: 80px;
+            }
+
+            .form-group .hint {
+                font-size: 0.85rem;
+                color: #888;
+                margin-top: 5px;
+            }
+
+            .form-group .error-msg {
+                font-size: 0.85rem;
+                color: #d32f2f;
+                margin-top: 5px;
+                display: none;
+            }
+
+            .form-group.error input,
+            .form-group.error select {
+                border-color: #d32f2f;
+            }
+
+            .form-group.error .error-msg {
+                display: block;
+            }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: background 0.3s ease;
+        }
+
+            .radio-option:hover {
+                background-color: #f5f5f5;
+            }
+
+            .radio-option input[type="radio"] {
+                width: 18px;
+                height: 18px;
+                accent-color: #1a237e;
+            }
+
+            .radio-option span {
+                font-size: 0.95rem;
+            }
+
+        /* Submit Button */
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background-color: #1a237e;
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background-color: #283593;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(26, 35, 126, 0.3);
+            }
+
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+            .btn-secondary:hover {
+                background-color: #d0d0d0;
+            }
+
+        /* Students Table */
+        .table-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .table-header {
+            background: #283593;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+            .table-header h2 {
+                font-size: 1.3rem;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+        .student-count-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        thead {
+            background-color: #f5f5f5;
+        }
+
+        th, td {
+            padding: 14px 20px;
+            text-align: left;
+        }
+
+        th {
+            font-weight: 600;
+            color: #666;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+            tbody tr:hover {
+                background-color: #f8f9fa;
+            }
+
+            tbody tr:last-child {
+                border-bottom: none;
+            }
+
+        .student-name {
+            font-weight: 600;
+            color: #1a237e;
+        }
+
+        .student-id-cell {
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            color: #1a237e;
+            font-size: 0.9rem;
+            background: #e8eaf6;
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+            .status-badge::before {
+                content: '';
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                display: inline-block;
+            }
+
+        .status-active {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+            .status-active::before {
+                background: #4caf50;
+            }
+
+        .status-inactive {
+            background: #fff3e0;
+            color: #ef6c00;
+        }
+
+            .status-inactive::before {
+                background: #ff9800;
+            }
+
+        .status-graduated {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+            .status-graduated::before {
+                background: #2196f3;
+            }
+
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+            .action-btn.edit {
+                background: #e3f2fd;
+                color: #1565c0;
+            }
+
+                .action-btn.edit:hover {
+                    background: #bbdefb;
+                }
+
+            .action-btn.delete {
+                background: #ffebee;
+                color: #c62828;
+            }
+
+                .action-btn.delete:hover {
+                    background: #ffcdd2;
+                }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #1a237e;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 2000;
+        }
+
+            .toast.show {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+        .toast-icon {
+            font-size: 1.3rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .form-row, .form-row.two-col {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .table-header {
+                flex-direction: column;
+                gap: 10px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+    <base target="_blank">
+</head>
+<body>
+
+    <!-- Fixed Navbar -->
+    <nav class="navbar">
+        <a href="Home HTML.html" class="nav-brand">📚 Track My Class</a>
+        <ul class="nav-links">
+            <li><a href="Home HTML.html">Home</a></li>
+            <li><a href="Student.html" class="active">Students</a></li>
+            <li><a href="#">Courses</a></li>
+            <li><a href="#">Enrollments</a></li>
+            <li><a href="#">Reports</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Student Registration</h1>
+        <p>Register new students and manage existing records. Student ID is auto-generated from date of birth.</p>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Student Form -->
+        <div class="form-card">
+            <div class="form-header">
+                <h2>📝 New Student Registration</h2>
+                <div class="student-id-display">
+                    <span>ID Preview:</span> <span id="displayStudentId">Enter DOB to generate</span>
+                </div>
+            </div>
+            <div class="form-body">
+                <form id="studentForm">
+
+                    <!-- Personal Information Section -->
+                    <div class="form-section">
+                        <div class="section-title">👤 Personal Information</div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentId">Student ID <span class="required">*</span></label>
+                                <input type="text" id="studentId" name="studentId" readonly required>
+                                <p class="hint">Auto-generated: YYYY-MM-DD-###</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="firstName">First Name <span class="required">*</span></label>
+                                <input type="text" id="firstName" name="firstName" placeholder="Enter first name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name <span class="required">*</span></label>
+                                <input type="text" id="lastName" name="lastName" placeholder="Enter last name" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email Address (Gmail) <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="@gmail.com" required>
+                                <p class="error-msg" id="emailError">Please enter a valid Gmail address</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+27 655 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="dob">Date of Birth <span class="required">*</span></label>
+                                <input type="date" id="dob" name="dob" required>
+                                <p class="hint">ID will be generated from this date</p>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Gender</label>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="gender" value="Male">
+                                        <span>Male</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="gender" value="Female">
+                                        <span>Female</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="gender" value="Other">
+                                        <span>Other</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="yearEnrolled">Year Enrolled <span class="required">*</span></label>
+                                <select id="yearEnrolled" name="yearEnrolled" required>
+                                    <option value="" disabled selected>Select year</option>
+                                    <option value="2023">2023</option>
+                                    <option value="2024">2024</option>
+                                    <option value="2025">2025</option>
+                                    <option value="2026">2026</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="status">Student Status <span class="required">*</span></label>
+                                <select id="status" name="status" required>
+                                    <option value="Active" selected>Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                    <option value="Graduated">Graduated</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="major">Major / Course</label>
+                                <input type="text" id="major" name="major" placeholder="e.g., Computer Science">
+                            </div>
+                            <div class="form-group full-width">
+                                <label for="address">Address</label>
+                                <textarea id="address" name="address" placeholder="Enter full address"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guardian Information Section -->
+                    <div class="form-section">
+                        <div class="section-title">👨‍👩‍👧 Guardian Information</div>
+                        <div class="form-row two-col">
+                            <div class="form-group">
+                                <label for="guardianName">Guardian Name <span class="required">*</span></label>
+                                <input type="text" id="guardianName" name="guardianName" placeholder="Enter guardian full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="guardianRelationship">Relationship <span class="required">*</span></label>
+                                <select id="guardianRelationship" name="guardianRelationship" required>
+                                    <option value="" disabled selected>Select relationship</option>
+                                    <option value="Parent">Parent</option>
+                                    <option value="Father">Father</option>
+                                    <option value="Mother">Mother</option>
+                                    <option value="Sibling">Sibling</option>
+                                    <option value="Grandparent">Grandparent</option>
+                                    <option value="Aunt/Uncle">Aunt/Uncle</option>
+                                    <option value="Legal Guardian">Legal Guardian</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row two-col">
+                            <div class="form-group">
+                                <label for="guardianPhone">Guardian Phone</label>
+                                <input type="tel" id="guardianPhone" name="guardianPhone" placeholder="+27 655 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="guardianEmail">Guardian Email</label>
+                                <input type="email" id="guardianEmail" name="guardianEmail" placeholder="@gmail.com">
+                                <p class="error-msg" id="guardianEmailError">Please enter a valid Gmail address</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">💾 Save Student</button>
+                        <button type="reset" class="btn btn-secondary" id="resetBtn">Clear Form</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Students Table -->
+        <div class="table-card">
+            <div class="table-header">
+                <h2>📋 Registered Students</h2>
+                <div class="student-count-badge">
+                    Total: <span id="totalStudents">0</span>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Year</th>
+                            <th>Guardian</th>
+                            <th>Relationship</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTableBody">
+                        <!-- Empty initially -->
+                    </tbody>
+                </table>
+                <div id="tableEmptyState" class="empty-state">
+                    <div class="empty-state-icon">👨‍🎓</div>
+                    <h3>No Students Registered Yet</h3>
+                    <p>Registered students will appear here. Use the form above to add new students.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span class="toast-icon">✅</span>
+        <span id="toastMessage">Student saved successfully!</span>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2026 TrackMyClass - Student Management System. All rights reserved.</p>
+    </div>
+
+    <script>
+        // Load existing students
+        let students = JSON.parse(localStorage.getItem('students')) || [];
+
+        // Generate real-world student ID based on date of birth
+        // Format: YYYY-MM-DD-### (year-month-day-sequence)
+        function generateStudentId(dobValue) {
+            if (!dobValue) return '';
+
+            const dob = new Date(dobValue);
+            const year = dob.getFullYear();
+            const month = String(dob.getMonth() + 1).padStart(2, '0');
+            const day = String(dob.getDate()).padStart(2, '0');
+
+            // Get sequence number for this date
+            const datePrefix = `${year}-${month}-${day}`;
+            const existingForDate = students.filter(s => s.studentId.startsWith(datePrefix));
+            const sequence = String(existingForDate.length + 1).padStart(3, '0');
+
+            return `${datePrefix}-${sequence}`;
+        }
+
+        // Update ID preview when DOB changes
+        function updateIdPreview() {
+            const dob = document.getElementById('dob').value;
+            const idPreview = document.getElementById('displayStudentId');
+            const idInput = document.getElementById('studentId');
+
+            if (dob) {
+                const newId = generateStudentId(dob);
+                idPreview.textContent = newId;
+                idInput.value = newId;
+            } else {
+                idPreview.textContent = 'Enter DOB to generate';
+                idInput.value = '';
+            }
+        }
+
+        // Validate Gmail address
+        function isGmail(email) {
+            const gmailRegex = /^[a-zA-Z0-9._%+-]+@gmail[.]com$/;
+            return gmailRegex.test(email);
+        }
+
+        // Show toast notification
+        function showToast(message, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.querySelector('.toast-icon').textContent = icon;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Render students table
+        function renderTable() {
+            const tbody = document.getElementById('studentsTableBody');
+            const emptyState = document.getElementById('tableEmptyState');
+            const table = document.getElementById('studentsTable');
+            const totalBadge = document.getElementById('totalStudents');
+
+            tbody.innerHTML = '';
+            totalBadge.textContent = students.length;
+
+            // Update home page count in localStorage
+            localStorage.setItem('totalStudentsCount', students.length);
+
+            if (students.length === 0) {
+                emptyState.style.display = 'block';
+                table.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            table.style.display = 'table';
+
+            students.forEach((student, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><span class="student-id-cell">${student.studentId}</span></td>
+                    <td class="student-name">${student.firstName} ${student.lastName}</td>
+                    <td>${student.email}</td>
+                    <td>${student.yearEnrolled}</td>
+                    <td>${student.guardianName}</td>
+                    <td>${student.guardianRelationship}</td>
+                    <td><span class="status-badge status-${student.status.toLowerCase()}">${student.status}</span></td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="action-btn edit" onclick="editStudent(${index})">Edit</button>
+                            <button class="action-btn delete" onclick="deleteStudent(${index})">Delete</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Save student
+        document.getElementById('studentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validate Gmail
+            const email = document.getElementById('email').value.trim();
+            const guardianEmail = document.getElementById('guardianEmail').value.trim();
+
+            if (!isGmail(email)) {
+                document.getElementById('email').parentElement.classList.add('error');
+                showToast('Please enter a valid Gmail address', '❌');
+                return;
+            }
+            document.getElementById('email').parentElement.classList.remove('error');
+
+            if (guardianEmail && !isGmail(guardianEmail)) {
+                document.getElementById('guardianEmail').parentElement.classList.add('error');
+                showToast('Guardian email must be a valid Gmail address', '❌');
+                return;
+            }
+            document.getElementById('guardianEmail').parentElement.classList.remove('error');
+
+            // Generate ID from DOB
+            const dob = document.getElementById('dob').value;
+            const studentId = generateStudentId(dob);
+
+            if (!studentId) {
+                showToast('Please enter a valid date of birth', '❌');
+                return;
+            }
+
+            // Get form data
+            const formData = new FormData(this);
+            const student = {};
+            formData.forEach((value, key) => {
+                student[key] = value;
+            });
+
+            // Assign generated ID
+            student.studentId = studentId;
+            student.registeredDate = new Date().toISOString();
+
+            students.push(student);
+            localStorage.setItem('students', JSON.stringify(students));
+
+            renderTable();
+            showToast('Student registered successfully!');
+
+            // Reset form
+            this.reset();
+            document.getElementById('displayStudentId').textContent = 'Enter DOB to generate';
+            document.getElementById('studentId').value = '';
+        });
+
+        // Delete student
+        function deleteStudent(index) {
+            if (confirm('Are you sure you want to delete this student record?')) {
+                students.splice(index, 1);
+                localStorage.setItem('students', JSON.stringify(students));
+                renderTable();
+                showToast('Student deleted successfully', '🗑️');
+            }
+        }
+
+        // Edit student
+        function editStudent(index) {
+            const student = students[index];
+
+            document.getElementById('studentId').value = student.studentId;
+            document.getElementById('displayStudentId').textContent = student.studentId;
+            document.getElementById('firstName').value = student.firstName;
+            document.getElementById('lastName').value = student.lastName;
+            document.getElementById('email').value = student.email;
+            document.getElementById('phone').value = student.phone || '';
+            document.getElementById('dob').value = student.dob;
+
+            const genderRadios = document.querySelectorAll('input[name="gender"]');
+            genderRadios.forEach(radio => {
+                if (radio.value === student.gender) radio.checked = true;
+            });
+
+            document.getElementById('yearEnrolled').value = student.yearEnrolled;
+            document.getElementById('status').value = student.status;
+            document.getElementById('major').value = student.major || '';
+            document.getElementById('address').value = student.address || '';
+            document.getElementById('guardianName').value = student.guardianName;
+            document.getElementById('guardianRelationship').value = student.guardianRelationship;
+            document.getElementById('guardianPhone').value = student.guardianPhone || '';
+            document.getElementById('guardianEmail').value = student.guardianEmail || '';
+
+            // Remove from array (will be re-added on save with new ID if DOB changed)
+            students.splice(index, 1);
+            localStorage.setItem('students', JSON.stringify(students));
+            renderTable();
+
+            document.querySelector('.form-card').scrollIntoView({ behavior: 'smooth' });
+            showToast('Student loaded for editing', '✏️');
+        }
+
+        // Reset button handler
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            setTimeout(() => {
+                document.getElementById('displayStudentId').textContent = 'Enter DOB to generate';
+                document.getElementById('studentId').value = '';
+            }, 0);
+        });
+
+        // Email validation on input
+        document.getElementById('email').addEventListener('input', function() {
+            if (this.value && !isGmail(this.value)) {
+                this.parentElement.classList.add('error');
+            } else {
+                this.parentElement.classList.remove('error');
+            }
+        });
+
+        document.getElementById('guardianEmail').addEventListener('input', function() {
+            if (this.value && !isGmail(this.value)) {
+                this.parentElement.classList.add('error');
+            } else {
+                this.parentElement.classList.remove('error');
+            }
+        });
+
+        // Update ID preview when DOB changes
+        document.getElementById('dob').addEventListener('change', updateIdPreview);
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            renderTable();
+        });
+    </script>
+
+</body>
+</html>
